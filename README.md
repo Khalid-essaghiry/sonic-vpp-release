@@ -53,6 +53,30 @@ Suggested: 4 vCPUs, 8 GB RAM. Use the disk format reported above (usually qcow2)
 
 Default login: `admin` / `YourPaSsWoRd`. Change it immediately with `passwd`.
 
+## Run with libvirt (virt-install)
+
+    gunzip sonic-vpp.img.gz
+    sudo cp sonic-vpp.img /var/lib/libvirt/images/
+
+    sudo virt-install \
+      --name sonic-vpp \
+      --memory 6192 \
+      --vcpus 4 \
+      --cpu host-passthrough \
+      --import \
+      --disk path=/var/lib/libvirt/images/sonic-vpp.img,format=qcow2,bus=virtio \
+      --network network=default,model=virtio \
+      --network network=default,model=virtio \
+      --network network=default,model=virtio \
+      --osinfo detect=on,require=off \
+      --graphics none \
+      --console pty,target_type=serial \
+      --noautoconsole
+
+Open the console (exit with `Ctrl+]`):
+
+    sudo virsh console sonic-vpp
+
 ## ONIE Installation
 
     onie-nos-install http://<your-server>/sonic-vpp.bin
