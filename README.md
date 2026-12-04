@@ -51,7 +51,7 @@ Suggested: 4 vCPUs, 8 GB RAM. Use the disk format reported above (usually qcow2)
       -drive file=sonic-vpp.img,format=qcow2,if=virtio \
       -nic user,model=virtio-net-pci -nographic
 
-Log in as `admin` and change the password immediately with `passwd`.
+Default login: `admin` / `YourPaSsWoRd`. Change it immediately with `passwd`.
 
 ## ONIE Installation
 
